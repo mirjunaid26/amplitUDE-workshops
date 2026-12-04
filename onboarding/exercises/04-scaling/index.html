@@ -933,6 +933,7 @@
 <a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="s">EOF</span>
 </code></pre></div>
 <p>Each process (rank) sums its own slices in its own memory. <code>MPI_Reduce</code> collects the partial sums in one message.</p>
+<p>In the job script, <code>srun --mpi=pmix</code> starts one copy of the program per task and connects them through Slurm's PMIx interface. With the Open MPI module on amplitUDE, plain <code>srun</code> without <code>--mpi=pmix</code> does not work.</p>
 <h2 id="step-3-the-two-job-scripts">Step 3 · The two job scripts<a class="headerlink" href="#step-3-the-two-job-scripts" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>omp.sh<span class="w"> </span><span class="s">&lt;&lt; 'EOF'</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="s">#!/bin/bash</span>
@@ -963,7 +964,7 @@
 <a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="s">#SBATCH --time=00:10:00</span>
 <a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="s">#SBATCH --output=mpi_%j.out</span>
 <a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="s">module load gcc openmpi</span>
-<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="s">srun ./pi_mpi</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="s">srun --mpi=pmix ./pi_mpi</span>
 <a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="s">EOF</span>
 </code></pre></div>
 <h2 id="step-4-compile-both-programs-on-the-login-node">Step 4 · Compile both programs on the login node<a class="headerlink" href="#step-4-compile-both-programs-on-the-login-node" title="Permanent link">&para;</a></h2>

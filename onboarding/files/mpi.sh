@@ -9,4 +9,4 @@
 #SBATCH --time=00:10:00
 #SBATCH --output=mpi_%j.out
 module load gcc openmpi
-srun ./pi_mpi
+srun --mpi=pmix ./pi_mpi

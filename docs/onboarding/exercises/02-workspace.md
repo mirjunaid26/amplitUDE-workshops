@@ -45,4 +45,8 @@ EOF
 !!! warning "Workspaces are not backed up"
     Copy important results to HOME or to long-term storage before your workspace expires.
 
+!!! abstract "Read more in the amplitUDE documentation"
+    - [Workspaces](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/general/workspace.html)
+    - [Data storage concept](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/start/data_storage.html)
+
 [Next: Hello, cluster!](03-first-job.md){ .md-button .md-button--primary }

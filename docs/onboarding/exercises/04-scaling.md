@@ -144,4 +144,9 @@ Speedup = time on 1 core ÷ time on *n* cores.
     If copying does not work for you, download the files and upload them to amplitUDE:
     [pi_omp.c](../files/pi_omp.c) · [pi_mpi.c](../files/pi_mpi.c) · [omp.sh](../files/omp.sh) · [mpi.sh](../files/mpi.sh)
 
+!!! abstract "Read more in the amplitUDE documentation"
+    - [Parallelization (MPI, OpenMP, GPU)](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/software_development/parallelization.html)
+    - [Slurm queueing system, including an MPI job example](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/general/slurm.html)
+    - [Available software modules on amplitUDE](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/amplitUDE/available_modules.html)
+
 [Next: Quick reference](../reference.md){ .md-button .md-button--primary }

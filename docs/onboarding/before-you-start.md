@@ -39,3 +39,9 @@ Today all jobs run in the workshop partition `ONBOARDING`, with the account `onb
 | Use for | Code, scripts, small files | Large data, job input and output |
 
 **Rule of thumb:** code lives in HOME, data lives in a workspace.
+
+!!! abstract "Read more in the amplitUDE documentation"
+    - [Application for access](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/start/apply_access.html)
+    - [Data storage concept](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/start/data_storage.html)
+    - [Beginner's Guide to amplitUDE](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/start/beginners_tutorial.html)
+

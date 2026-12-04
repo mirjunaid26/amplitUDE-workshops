@@ -22,6 +22,9 @@ Workshop access is temporary. To use amplitUDE for your own research, apply for 
 
 - [amplitUDE documentation](https://escience-wissr.gitpages.uni-due.de/hpc-support/index.html), including the full beginner's tutorial
 - [HPC trainings at ZIM](https://www.uni-due.de/zim/forschung/hpc_schulungen.php)
+- [Python environments on amplitUDE](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/software/python_amplitude.html): conda, micromamba and deep-learning frameworks
+- [AI workloads on amplitUDE](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/software/ai_workloads_amplitude.html): GPU jobs on H100 and H200
+- [Scientific Computing Support](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/scientific_computing_support.html): what the support team can help with
 
 ## Getting help
 

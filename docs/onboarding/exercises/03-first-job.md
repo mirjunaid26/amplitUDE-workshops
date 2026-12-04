@@ -101,4 +101,9 @@ The `.err` file should be empty; if not, read it first.
     - List your finished jobs: `sacct -u $USER`
     - Finished early? Change `--time` or `--mem` in `run_hello.sh` and submit again.
 
+!!! abstract "Read more in the amplitUDE documentation"
+    - [Slurm queueing system](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/general/slurm.html)
+    - [amplitUDE partitions](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/amplitUDE/partitions.html)
+    - [Beginner's Guide to amplitUDE](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/start/beginners_tutorial.html)
+
 [Next: Threads vs. processes](04-scaling.md){ .md-button .md-button--primary }

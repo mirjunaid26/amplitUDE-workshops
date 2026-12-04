@@ -64,3 +64,20 @@ UDE SelfCare Portal (Security › SSH-keys).
 scp data.csv username@gateway.amplitude.uni-due.de:~/
 rsync -av results/ username@gateway.amplitude.uni-due.de:~/results/
 ```
+
+## Documentation
+
+| Topic | Page |
+|---|---|
+| Access and login | [access_login.html](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/start/access_login.html) |
+| Data transfer | [data_transfer.html](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/general/data_transfer.html) |
+| Data storage | [data_storage.html](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/start/data_storage.html) |
+| Workspaces | [workspace.html](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/general/workspace.html) |
+| Slurm queueing system | [slurm.html](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/general/slurm.html) |
+| amplitUDE partitions | [partitions.html](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/amplitUDE/partitions.html) |
+| Available software modules | [available_modules.html](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/amplitUDE/available_modules.html) |
+| Python environments on amplitUDE | [python_amplitude.html](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/software/python_amplitude.html) |
+| AI workloads and GPU jobs | [ai_workloads_amplitude.html](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/software/ai_workloads_amplitude.html) |
+| Parallelization | [parallelization.html](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/software_development/parallelization.html) |
+| amplitUDE hardware | [amplitude_hardware.html](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/amplitUDE/amplitude_hardware.html) |
+| FAQ | [faq.html](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/faqs/faq.html) |

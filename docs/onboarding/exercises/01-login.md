@@ -38,4 +38,7 @@ You should see a login node, such as `login2` or `login3`, and your HOME directo
 
     Raise your hand: helpers are walking around.
 
+!!! abstract "Read more in the amplitUDE documentation"
+    - [Access and login](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/start/access_login.html)
+
 [Next: Shell warm-up](01b-shell.md){ .md-button .md-button--primary }

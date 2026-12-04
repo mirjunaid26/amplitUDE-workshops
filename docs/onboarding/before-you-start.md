@@ -20,7 +20,13 @@ You log in to a **login node** and prepare your work there. You then describe yo
 your laptop  --ssh-->  login node  --sbatch-->  Slurm  -->  compute node
 ```
 
-Today all jobs run in the workshop partition `ONBOARDING`. The scripts on this site already contain it.
+Today all jobs run in the workshop partition `ONBOARDING`, with the account `onboarding` and the reservation `onboarding`. The scripts on this site already contain all three lines:
+
+```bash
+#SBATCH --partition=ONBOARDING
+#SBATCH --account=onboarding
+#SBATCH --reservation=onboarding
+```
 
 ## Where your files live
 

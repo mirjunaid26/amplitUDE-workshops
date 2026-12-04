@@ -67,6 +67,8 @@ cat > omp.sh << 'EOF'
 #!/bin/bash
 #SBATCH --job-name=pi_omp
 #SBATCH --partition=ONBOARDING
+#SBATCH --account=onboarding
+#SBATCH --reservation=onboarding
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
@@ -82,6 +84,8 @@ cat > mpi.sh << 'EOF'
 #!/bin/bash
 #SBATCH --job-name=pi_mpi
 #SBATCH --partition=ONBOARDING
+#SBATCH --account=onboarding
+#SBATCH --reservation=onboarding
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem-per-cpu=500M

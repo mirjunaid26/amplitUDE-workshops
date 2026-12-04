@@ -30,6 +30,8 @@ ssh -t username@login.hpc.uni-due.de ssh amplitude
 | Option | Example | Meaning |
 |---|---|---|
 | `--partition` | `ONBOARDING` (today) | Which group of nodes |
+| `--account` | `onboarding` (today) | Who the job is booked to |
+| `--reservation` | `onboarding` (today) | Nodes reserved for the workshop |
 | `--time` | `01:00:00` | Maximum run time; the job stops when it is reached |
 | `--mem` | `16G` | Memory per node |
 | `--cpus-per-task` | `8` | Cores for one program's threads (OpenMP, NumPy, multiprocessing) |

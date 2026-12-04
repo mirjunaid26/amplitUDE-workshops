@@ -38,6 +38,8 @@ cat > run_hello.sh << 'EOF'
 #!/bin/bash
 #SBATCH --job-name=my-first-job
 #SBATCH --partition=ONBOARDING
+#SBATCH --account=onboarding
+#SBATCH --reservation=onboarding
 #SBATCH --time=00:05:00
 #SBATCH --mem=1G
 #SBATCH --cpus-per-task=1
@@ -56,12 +58,16 @@ EOF
     |---|---|
     | `--job-name` | A name you recognise in the queue |
     | `--partition` | Which group of nodes to run on. Today: `ONBOARDING` |
+    | `--account` | Who the job is booked to. Today: `onboarding` |
+    | `--reservation` | Nodes reserved for the workshop. Today: `onboarding` |
     | `--time` | Maximum run time, `HH:MM:SS`. The job is stopped when it runs out |
     | `--mem` | Memory for the job |
     | `--cpus-per-task` | Number of CPU cores |
     | `--output` / `--error` | Log files. `%j` becomes the job ID |
 
     The `#SBATCH` lines must come before the first real command.
+
+    `--account` and `--reservation` are for the workshop only. With your own account later, leave them out and choose a regular partition such as `STD-l-12h`.
 
 ## Step 4 · Submit and watch the queue
 

@@ -60,6 +60,8 @@ EOF
 
 Each process (rank) sums its own slices in its own memory. `MPI_Reduce` collects the partial sums in one message.
 
+In the job script, `srun --mpi=pmix` starts one copy of the program per task and connects them through Slurm's PMIx interface. With the Open MPI module on amplitUDE, plain `srun` without `--mpi=pmix` does not work.
+
 ## Step 3 · The two job scripts
 
 ```bash
@@ -92,7 +94,7 @@ cat > mpi.sh << 'EOF'
 #SBATCH --time=00:10:00
 #SBATCH --output=mpi_%j.out
 module load gcc openmpi
-srun ./pi_mpi
+srun --mpi=pmix ./pi_mpi
 EOF
 ```
 

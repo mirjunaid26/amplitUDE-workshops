@@ -21,7 +21,7 @@ pwd
 ls
 ```
 
-You should see a login node, such as `login2`, and your HOME directory, `/homes/username`.
+You should see a login node, such as `login2` or `login3`, and your HOME directory, `/homes/username`.
 **Stay logged in** for the next exercises.
 
 ??? note "Windows with PuTTY"

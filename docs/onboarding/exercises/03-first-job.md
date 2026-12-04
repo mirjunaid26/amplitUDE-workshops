@@ -93,7 +93,7 @@ cat hello_*.out
 cat hello_*.err
 ```
 
-Which hostname do you see now? It should be a compute node, such as `ndstd001`, not the login node.
+Which hostname do you see now? It should be a compute node, such as `ndstd001` or `ndgpu010`, not the login node. Slurm picks the node, so your neighbour may see a different name.
 The `.err` file should be empty; if not, read it first.
 
 !!! tip "Useful extras"

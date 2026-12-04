@@ -1,6 +1,8 @@
 #!/bin/bash
 #SBATCH --job-name=pi_omp
 #SBATCH --partition=ONBOARDING
+#SBATCH --account=onboarding
+#SBATCH --reservation=onboarding
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1

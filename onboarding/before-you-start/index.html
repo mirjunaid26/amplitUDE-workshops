@@ -810,7 +810,11 @@
 <strong>compute node</strong> as soon as the resources are free.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>your laptop  --ssh--&gt;  login node  --sbatch--&gt;  Slurm  --&gt;  compute node
 </code></pre></div>
-<p>Today all jobs run in the workshop partition <code>ONBOARDING</code>. The scripts on this site already contain it.</p>
+<p>Today all jobs run in the workshop partition <code>ONBOARDING</code>, with the account <code>onboarding</code> and the reservation <code>onboarding</code>. The scripts on this site already contain all three lines:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">#SBATCH --partition=ONBOARDING</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1">#SBATCH --account=onboarding</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1">#SBATCH --reservation=onboarding</span>
+</code></pre></div>
 <h2 id="where-your-files-live">Where your files live<a class="headerlink" href="#where-your-files-live" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

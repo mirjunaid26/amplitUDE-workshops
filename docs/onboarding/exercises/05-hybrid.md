@@ -116,4 +116,4 @@ The hybrid version prints 28 + 224 = 252 lines. Asking for `--ntasks=112 --cpus-
     - [Parallelization (MPI, OpenMP, GPU)](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/software_development/parallelization.html)
     - [Slurm queueing system](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/general/slurm.html)
 
-[Bonus: Conda and a full H100 node](06-gpu-conda.md){ .md-button .md-button--primary }
+[Next: Quick reference](../reference.md){ .md-button .md-button--primary }

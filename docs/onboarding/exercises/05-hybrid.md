@@ -116,4 +116,4 @@ The hybrid version prints 28 + 224 = 252 lines. Asking for `--ntasks=112 --cpus-
     - [Parallelization (MPI, OpenMP, GPU)](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/software_development/parallelization.html)
     - [Slurm queueing system](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/general/slurm.html)
 
-[Bonus: Software, GPUs and data](06-software-data.md){ .md-button .md-button--primary }
+[Bonus: CPU vs. GPU](05b-gpu-demo.md){ .md-button .md-button--primary }

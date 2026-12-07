@@ -15,6 +15,7 @@ nav:
       - 3 · Hello, cluster!: onboarding/exercises/03-first-job.md
       - 4 · Threads vs. processes: onboarding/exercises/04-scaling.md
       - "Bonus · Hello MPI + OpenMP": onboarding/exercises/05-hybrid.md
+      - "Bonus · CPU vs. GPU": onboarding/exercises/05b-gpu-demo.md
       - "Bonus · Software, GPUs and data": onboarding/exercises/06-software-data.md
       - Quick reference: onboarding/reference.md
       - Next steps: onboarding/next-steps.md

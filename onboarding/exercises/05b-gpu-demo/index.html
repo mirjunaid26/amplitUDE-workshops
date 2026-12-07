@@ -693,10 +693,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#step-0-check-that-pytorch-is-available" class="md-nav__link">
+  <a href="#step-0-a-python-environment-with-pytorch" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 0 · Check that PyTorch is available
+        Step 0 · A Python environment with PyTorch
       
     </span>
   </a>
@@ -863,10 +863,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#step-0-check-that-pytorch-is-available" class="md-nav__link">
+  <a href="#step-0-a-python-environment-with-pytorch" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 0 · Check that PyTorch is available
+        Step 0 · A Python environment with PyTorch
       
     </span>
   </a>
@@ -929,13 +929,15 @@
 <p class="kicker">Bonus · 10 minutes</p>
 
 <h1 id="cpu-vs-gpu-the-same-matrix-maths">CPU vs. GPU: the same matrix maths<a class="headerlink" href="#cpu-vs-gpu-the-same-matrix-maths" title="Permanent link">&para;</a></h1>
-<p>In the workshop we showed this as a live demo. Here you can run it yourself: multiply two matrices of 8192 × 8192 numbers, about a trillion operations, first on 8 CPU cores and then on one GPU.</p>
-<h2 id="step-0-check-that-pytorch-is-available">Step 0 · Check that PyTorch is available<a class="headerlink" href="#step-0-check-that-pytorch-is-available" title="Permanent link">&para;</a></h2>
-<p>The demo needs Python with PyTorch on a GPU node. Check it with a short interactive test first:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>srun<span class="w"> </span>-p<span class="w"> </span>ONBOARDING<span class="w"> </span>-A<span class="w"> </span>onboarding<span class="w"> </span>--reservation<span class="o">=</span>onboarding<span class="w"> </span>--gres<span class="o">=</span>gpu:1<span class="w"> </span>-t<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s1">'module load anaconda3/2023; python3 -c "import torch; print(torch.__version__, torch.cuda.is_available())"'</span>
+<p>Run it yourself: multiply two matrices of 8192 × 8192 numbers, about a trillion operations, first on 8 CPU cores and then on one GPU.</p>
+<h2 id="step-0-a-python-environment-with-pytorch">Step 0 · A Python environment with PyTorch<a class="headerlink" href="#step-0-a-python-environment-with-pytorch" title="Permanent link">&para;</a></h2>
+<p>The demo needs Python with PyTorch. The <code>anaconda3/2023</code> module does <strong>not</strong> include PyTorch, so you need your own conda environment with it; below it is called <code>gpu-env</code>. How to create one is described in <a href="https://escience-wissr.gitpages.uni-due.de/hpc-support/content/software/python_amplitude.html">Python environments on amplitUDE</a>.</p>
+<p>Check that it works on a GPU node:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>conda<span class="w"> </span>activate<span class="w"> </span>gpu-env
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>srun<span class="w"> </span>-p<span class="w"> </span>ONBOARDING<span class="w"> </span>-A<span class="w"> </span>onboarding<span class="w"> </span>--reservation<span class="o">=</span>onboarding<span class="w"> </span>--gres<span class="o">=</span>gpu:1<span class="w"> </span>-t<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import torch; print(torch.__version__, torch.cuda.is_available())"</span>
 </code></pre></div>
-<p>You should see a version number and <code>True</code>. If you get <code>ModuleNotFoundError: No module named 'torch'</code>, the module has no PyTorch: ask us, or see <a href="https://escience-wissr.gitpages.uni-due.de/hpc-support/content/software/python_amplitude.html">Python environments on amplitUDE</a>.</p>
+<p>You should see a version number and <code>True</code>.</p>
 <h2 id="step-1-the-python-script">Step 1 · The Python script<a class="headerlink" href="#step-1-the-python-script" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/gpu-demo<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/gpu-demo
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cat<span class="w"> </span>&gt;<span class="w"> </span>matmul.py<span class="w"> </span><span class="s">&lt;&lt; 'EOF'</span>
@@ -972,11 +974,12 @@
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="s">#SBATCH --time=00:10:00</span>
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="s">#SBATCH --output=matmul_%j.out</span>
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="s">module load anaconda3/2023</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="s">export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="s">nvidia-smi -L</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="s">python3 matmul.py</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="s">EOF</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="s">source "$(conda info --base)/etc/profile.d/conda.sh"</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="s">conda activate gpu-env</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="s">export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="s">nvidia-smi -L</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="s">python3 matmul.py</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="s">EOF</span>
 </code></pre></div>
 <table>
 <thead>
@@ -997,6 +1000,10 @@
 <tr>
 <td><code>OMP_NUM_THREADS</code></td>
 <td>Makes PyTorch use exactly those 8 cores, so the comparison is fair</td>
+</tr>
+<tr>
+<td><code>conda activate gpu-env</code></td>
+<td>Your environment with PyTorch, activated inside the job. A job does not use what is active in your terminal reliably</td>
 </tr>
 <tr>
 <td><code>nvidia-smi -L</code></td>

@@ -2,18 +2,21 @@
 
 # CPU vs. GPU: the same matrix maths
 
-In the workshop we showed this as a live demo. Here you can run it yourself: multiply two matrices of 8192 × 8192 numbers, about a trillion operations, first on 8 CPU cores and then on one GPU.
+Run it yourself: multiply two matrices of 8192 × 8192 numbers, about a trillion operations, first on 8 CPU cores and then on one GPU.
 
-## Step 0 · Check that PyTorch is available
+## Step 0 · A Python environment with PyTorch
 
-The demo needs Python with PyTorch on a GPU node. Check it with a short interactive test first:
+The demo needs Python with PyTorch. The `anaconda3/2023` module does **not** include PyTorch, so you need your own conda environment with it; below it is called `gpu-env`. How to create one is described in [Python environments on amplitUDE](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/software/python_amplitude.html).
+
+Check that it works on a GPU node:
 
 ```bash
+conda activate gpu-env
 srun -p ONBOARDING -A onboarding --reservation=onboarding --gres=gpu:1 -t 5 \
-  bash -c 'module load anaconda3/2023; python3 -c "import torch; print(torch.__version__, torch.cuda.is_available())"'
+  python3 -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 ```
 
-You should see a version number and `True`. If you get `ModuleNotFoundError: No module named 'torch'`, the module has no PyTorch: ask us, or see [Python environments on amplitUDE](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/software/python_amplitude.html).
+You should see a version number and `True`.
 
 ## Step 1 · The Python script
 
@@ -57,7 +60,8 @@ cat > matmul.sh << 'EOF'
 #SBATCH --time=00:10:00
 #SBATCH --output=matmul_%j.out
 
-module load anaconda3/2023
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate gpu-env
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 nvidia-smi -L
 python3 matmul.py
@@ -69,6 +73,7 @@ EOF
 | `--gres=gpu:1` | One GPU. In the workshop partition that is a MIG slice: one seventh of an H100 with 10 GB. Without this line, no GPU |
 | `--cpus-per-task=8` | Eight CPU cores for the CPU part |
 | `OMP_NUM_THREADS` | Makes PyTorch use exactly those 8 cores, so the comparison is fair |
+| `conda activate gpu-env` | Your environment with PyTorch, activated inside the job. A job does not use what is active in your terminal reliably |
 | `nvidia-smi -L` | Prints which GPU the job got |
 
 ## Step 3 · Submit and read

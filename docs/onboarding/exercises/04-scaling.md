@@ -151,4 +151,4 @@ Speedup = time on 1 core ÷ time on *n* cores.
     - [Slurm queueing system, including an MPI job example](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/general/slurm.html)
     - [Available software modules on amplitUDE](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/amplitUDE/available_modules.html)
 
-[Next: Quick reference](../reference.md){ .md-button .md-button--primary }
+[Bonus: Hello MPI + OpenMP](05-hybrid.md){ .md-button .md-button--primary }

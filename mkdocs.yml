@@ -14,6 +14,7 @@ nav:
       - 2 · Your own workspace: onboarding/exercises/02-workspace.md
       - 3 · Hello, cluster!: onboarding/exercises/03-first-job.md
       - 4 · Threads vs. processes: onboarding/exercises/04-scaling.md
+      - "Bonus · Hello MPI + OpenMP": onboarding/exercises/05-hybrid.md
       - Quick reference: onboarding/reference.md
       - Next steps: onboarding/next-steps.md
 

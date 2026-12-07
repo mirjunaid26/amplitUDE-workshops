@@ -20,6 +20,7 @@ Workshop access is temporary. To use amplitUDE for your own research, apply for 
 
 ## Keep learning
 
+- [Workshop slides (PDF)](files/amplitUDE-onboarding-slides.pdf)
 - [amplitUDE documentation](https://escience-wissr.gitpages.uni-due.de/hpc-support/index.html), including the full beginner's tutorial
 - [HPC trainings at ZIM](https://www.uni-due.de/zim/forschung/hpc_schulungen.php)
 - [Python environments on amplitUDE](https://escience-wissr.gitpages.uni-due.de/hpc-support/content/software/python_amplitude.html): conda, micromamba and deep-learning frameworks

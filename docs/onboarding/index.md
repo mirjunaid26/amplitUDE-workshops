@@ -7,7 +7,11 @@
 :material-account-group: Junaid Mir · Hubertus van Dam · ZIM, University of Duisburg-Essen
 
 This site has every command and script you need during the workshop, ready to copy.
+
 You do not need to type anything from the slides.
+
+[:material-file-pdf-box: Download the slides (PDF, 25 MB)](files/amplitUDE-onboarding-slides.pdf){ .md-button }
+
 
 ## How to use this site
 
